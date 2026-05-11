@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lucky Lamp Slots</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app" aria-label="Lucky Lamp Slots">
+      <section class="machine" aria-label="Slot game">
+        <header class="machine__header">
+          <div>
+            <p class="eyebrow">Classic Bonus Type</p>
+            <h1>Lucky Lamp</h1>
+          </div>
+          <div class="credit-panel" aria-label="Credit">
+            <span>CREDIT</span>
+            <strong id="credit">100</strong>
+          </div>
+        </header>
+
+        <div class="lamp-area" aria-live="polite">
+          <div id="chanceLamp" class="chance-lamp" role="status" aria-label="Chance lamp">
+            <span>GO!GO!</span>
+          </div>
+          <p id="message" class="message">BETを選んでSPINを押してください。</p>
+        </div>
+
+        <div class="reel-window" aria-label="Reels">
+          <div class="reel" id="reel0">
+            <div class="symbol">7</div>
+          </div>
+          <div class="reel" id="reel1">
+            <div class="symbol">BAR</div>
+          </div>
+          <div class="reel" id="reel2">
+            <div class="symbol">GRAPE</div>
+          </div>
+        </div>
+
+        <div class="stop-row" aria-label="Stop buttons">
+          <button class="stop-button" type="button" data-reel="0" disabled>
+            <span class="stop-button__order">1</span>
+            <span>STOP</span>
+          </button>
+          <button class="stop-button" type="button" data-reel="1" disabled>
+            <span class="stop-button__order">2</span>
+            <span>STOP</span>
+          </button>
+          <button class="stop-button" type="button" data-reel="2" disabled>
+            <span class="stop-button__order">3</span>
+            <span>STOP</span>
+          </button>
+        </div>
+
+        <div class="controls">
+          <div class="bet-control" aria-label="Bet">
+            <button id="betDown" class="icon-button" type="button" aria-label="Bet down">-</button>
+            <div class="bet-display">
+              <span>BET</span>
+              <strong id="bet">3</strong>
+            </div>
+            <button id="betUp" class="icon-button" type="button" aria-label="Bet up">+</button>
+          </div>
+          <button id="spinButton" class="spin-button" type="button">SPIN</button>
+        </div>
+
+        <footer class="footer-info">
+          <div>
+            <span>PAY OUT</span>
+            <strong id="lastWin">0</strong>
+          </div>
+          <div>
+            <span>GAMES</span>
+            <strong id="games">0</strong>
+          </div>
+          <div>
+            <span>BIG</span>
+            <strong id="bigCount">0</strong>
+          </div>
+          <div>
+            <span>REG</span>
+            <strong id="regCount">0</strong>
+          </div>
+        </footer>
+      </section>
+
+      <aside class="side-panel" aria-label="Settings and pay table">
+        <h2>Settings</h2>
+        <div class="settings">
+          <label class="field">
+            <span>Machine Setting</span>
+            <output id="machinePayoutValue" for="machineSetting">97%</output>
+            <select id="machineSetting">
+              <option value="1">Setting 1 / 97.2%</option>
+              <option value="2">Setting 2 / 98.2%</option>
+              <option value="3">Setting 3 / 99.4%</option>
+              <option value="4">Setting 4 / 101.6%</option>
+              <option value="5">Setting 5 / 103.8%</option>
+              <option value="6">Setting 6 / 106.5%</option>
+              <option value="EX">EX / Bonus x10</option>
+            </select>
+          </label>
+          <div class="setting-meter" aria-label="Setting meter">
+            <span data-setting="1">1</span>
+            <span data-setting="2">2</span>
+            <span data-setting="3">3</span>
+            <span data-setting="4">4</span>
+            <span data-setting="5">5</span>
+            <span data-setting="6">6</span>
+            <span data-setting="EX">EX</span>
+          </div>
+          <label class="field">
+            <span>Stop Mode</span>
+            <select id="stopMode">
+              <option value="manual">Manual Click</option>
+              <option value="auto">Auto Assist</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Stop Order</span>
+            <select id="stopOrder">
+              <option value="left">Left to Right</option>
+              <option value="right">Right to Left</option>
+              <option value="center">Center First</option>
+              <option value="random">Random</option>
+            </select>
+          </label>
+          <button id="soundButton" class="ghost-button" type="button" aria-pressed="true">SOUND ON</button>
+        </div>
+
+        <h2>Pay Table</h2>
+        <dl>
+          <div>
+            <dt>7 7 7</dt>
+            <dd>BIG +240</dd>
+          </div>
+          <div>
+            <dt>7 7 BAR</dt>
+            <dd>REG +96</dd>
+          </div>
+          <div>
+            <dt>CHERRY</dt>
+            <dd>+4</dd>
+          </div>
+          <div>
+            <dt>REPLAY</dt>
+            <dd>再プレイ</dd>
+          </div>
+          <div>
+            <dt>GRAPE GRAPE GRAPE</dt>
+            <dd>+8</dd>
+          </div>
+        </dl>
+        <p class="note">実際のお金は使わない、ブラウザ内だけのミニゲームです。</p>
+        <button id="resetButton" class="ghost-button" type="button">RESET</button>
+      </aside>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
